@@ -4,15 +4,12 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "node scripts/dev.mjs",
+        "dev": "vite --host 127.0.0.1",
         "dev:client": "vite",
-        "server": "npm --prefix server run start",
         "build": "tsc -b && vite build",
         "preview": "vite preview",
         "check-types": "tsc -b --pretty",
-        "check:env": "node scripts/env-setup.mjs",
-        "check:map": "node scripts/map.mjs",
-        "check:logic": "node scripts/checks/graph.mjs",
+        "check:logic": "node scripts/checks/store.mjs",
         "check:ui": "node scripts/checks/ui.mjs",
         "format:check": "prettier --check --config ./.prettierrc.staged.mjs .",
         "verify": "npm run check-types && npm run format:check && npm run check:logic && npm run check:ui",
@@ -24,11 +21,18 @@
         "prepare": "git config --local core.hooksPath .git-hooks || echo 'Not in a git repo'"
     },
     "dependencies": {
+        "@angular/common": "^21.2.26",
+        "@angular/compiler": "^21.2.26",
+        "@angular/core": "^21.2.26",
+        "@angular/platform-browser": "^21.2.26",
         "normalize.css": "^8.0.1",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
-        "react-hook-form": "^7.88.0",
-        "react-select": "^5.10.2"
+        "rxjs": "^7.8.2",
+        "single-spa": "^6.0.3",
+        "single-spa-react": "^6.0.2",
+        "single-spa-vue": "^3.0.1",
+        "vue": "^3.5.46"
     },
     "devDependencies": {
         "@types/node": "^24.13.3",
@@ -54,6 +58,6 @@
         "vite": "^8.3.0"
     },
     "engines": {
-        "node": ">=20.0.0"
+        "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
     }
 }

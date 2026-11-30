@@ -2,5 +2,591 @@
 @import 'normalize.css';
 
 body {
-    font-family: system-ui, sans-serif;
+    font-size: 16px;
+    font-family:
+        'Inter',
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        sans-serif;
+    background: #f6f7f9;
+    color: #202532;
+    margin: 0;
+}
+
+* {
+    box-sizing: border-box;
+}
+button,
+input,
+textarea {
+    font: inherit;
+}
+button,
+a,
+input[type='checkbox'] {
+    -webkit-tap-highlight-color: transparent;
+}
+button {
+    cursor: pointer;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #9b8aff;
+    outline-offset: 3px;
+}
+.topbar {
+    height: 88px;
+    border-bottom: 1px solid #e4e6eb;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 0 5%;
+    background: #fff;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+.brand-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 31px;
+    height: 31px;
+    background: #7560e5;
+    border-radius: 9px;
+    color: white;
+}
+.brand-note {
+    font:
+        13px ui-monospace,
+        monospace;
+    color: #8b8c9c;
+    margin-left: 6px;
+    letter-spacing: -0.3px;
+}
+nav {
+    display: flex;
+    gap: 28px;
+    align-self: stretch;
+}
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: #80828d;
+    border-bottom: 2px solid transparent;
+}
+nav a[aria-current] {
+    color: #6f58d8;
+    border-color: #7963e0;
+}
+.count {
+    background: #f0edfc;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+.live-dot {
+    font-size: 13px;
+    color: #6e7e78;
+    white-space: nowrap;
+}
+.live-dot::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #52ad89;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+.topbar > .live-dot {
+    margin-left: auto;
+}
+.intro {
+    margin: 54px 5% 34px;
+}
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #9184bf;
+}
+h1 {
+    font-size: clamp(32px, 3.3vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    font-weight: 650;
+    margin: 19px 0;
+}
+h1 span {
+    color: #8b8e9d;
+}
+.intro > p:last-child {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #8a8c98;
+}
+#workspace {
+    margin: 0 calc(5% + 355px) 90px 5%;
+}
+.card {
+    background: white;
+    border: 1px solid #e6e7ee;
+    border-radius: 13px;
+    padding: 26px;
+    box-shadow: 0 3px 12px #22233303;
+    margin-bottom: 20px;
+}
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 23px;
+}
+.section-heading > .muted {
+    font-size: 13px;
+}
+h2 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin: 9px 0 0;
+}
+.framework {
+    font:
+        13px ui-monospace,
+        monospace;
+    letter-spacing: 1.2px;
+    display: inline-block;
+    padding: 4px 7px;
+    border-radius: 4px;
+}
+.react {
+    color: #38829d;
+    background: #edf7fc;
+}
+.vue {
+    color: #438f74;
+    background: #eef8f2;
+}
+.angular {
+    color: #c84d6a;
+    background: #fff0f4;
+}
+.muted {
+    color: #9598a5;
+    font-size: 13px;
+}
+.add-form {
+    display: flex;
+    gap: 10px;
+}
+input:not([type='checkbox']),
+textarea {
+    border: 1px solid #e0e2ea;
+    background: #fcfcfe;
+    padding: 13px 15px;
+    border-radius: 7px;
+    width: 100%;
+    color: #363b4d;
+    font-size: 16px;
+}
+input::placeholder {
+    color: #a0a1ad;
+}
+.primary {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 19px;
+    background: #7961df;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.primary:hover {
+    background: #6550c7;
+}
+.tools-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 23px;
+}
+.filters {
+    display: flex;
+    gap: 4px;
+}
+.filters button {
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #9092a0;
+    font-size: 16px;
+    padding: 7px 11px;
+}
+.filters button[aria-pressed='true'] {
+    color: #7b64d4;
+    background: #f0edfa;
+}
+.todo-card {
+    padding-bottom: 0;
+}
+.todo-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 21px 0;
+    border-top: 1px solid #f0f0f5;
+}
+input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    accent-color: #8c77db;
+    flex-shrink: 0;
+}
+.todo-row a {
+    flex: 1;
+    min-width: 0;
+}
+.todo-row strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 550;
+}
+.todo-row a span {
+    display: block;
+    font-size: 13px;
+    color: #a1a3af;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+.completed strong {
+    text-decoration: line-through;
+    color: #a1a3af;
+}
+.icon-button {
+    border: 0;
+    background: transparent;
+    color: #aaa7ba;
+    font-size: 22px;
+}
+.row-arrow {
+    color: #afa6ce;
+}
+.card-note {
+    background: #faf9fd;
+    border-top: 1px solid #eeedf5;
+    color: #9b94af;
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 15px 26px;
+    margin: 0 -26px;
+    border-radius: 0 0 13px 13px;
+}
+.card-note > span {
+    margin-right: 8px;
+}
+.empty {
+    color: #9092a0;
+    padding: 20px 0;
+    font-size: 16px;
+}
+.inspector {
+    position: absolute;
+    top: 144px;
+    right: 5%;
+    width: 325px;
+    background: #fff;
+    border: 1px solid #e6e7ee;
+    border-radius: 13px;
+    padding: 22px;
+}
+.inspector-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.inspector .eyebrow {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+.inspector h2 {
+    margin-top: 18px;
+    font-size: 17px;
+}
+.current-route {
+    display: block;
+    font-size: 13px;
+    padding: 12px;
+    border: 1px solid #eeeef5;
+    border-radius: 5px;
+    margin: 18px 0;
+    background: #fafafe;
+    color: #7a6caa;
+    overflow-wrap: anywhere;
+}
+.app-statuses > div {
+    flex-wrap: wrap;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    margin: 15px 0;
+    font:
+        13px ui-monospace,
+        monospace;
+    color: #666b7d;
+}
+.app-statuses small {
+    font-size: 13px;
+    color: #a6a8b4;
+}
+.app-statuses small.mounted {
+    color: #559b80;
+}
+.inspector h3 {
+    border-top: 1px solid #eeeef4;
+    padding-top: 22px;
+    margin-top: 24px;
+    font-size: 16px;
+    font-weight: 600;
+}
+.inspector .muted {
+    font-size: 13px;
+    line-height: 1.6;
+}
+.event-log {
+    padding: 0;
+    list-style: none;
+    height: 225px;
+    overflow-y: auto;
+}
+.event-log li {
+    font:
+        13px/1.8 ui-monospace,
+        monospace;
+    color: #8a839f;
+    border-left: 2px solid #e8e3f6;
+    padding: 3px 0 6px 11px;
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+.inspector-footer {
+    border-top: 1px solid #eeeef4;
+    padding-top: 15px;
+    font:
+        13px ui-monospace,
+        monospace;
+    color: #a29bb5;
+}
+.footer {
+    margin: 0 5%;
+    padding: 23px 0;
+    border-top: 1px solid #e5e6ec;
+    color: #9a9ca8;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+}
+.back-link {
+    font-size: 16px;
+    color: #8c79be;
+    display: inline-block;
+    margin-bottom: 22px;
+}
+.detail-card label {
+    display: block;
+    font-size: 13px;
+    color: #737789;
+    margin: 20px 0;
+}
+.detail-card label input:not([type='checkbox']),
+textarea {
+    display: block;
+    margin-top: 8px;
+}
+.detail-card .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.detail-card .card-note {
+    margin-top: 25px;
+    margin-bottom: -26px;
+}
+.saved {
+    color: #438f74;
+    font-size: 13px;
+}
+.about-content {
+    padding: 12px 0;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #7e8292;
+}
+.about-content h3 {
+    color: #454459;
+    font-weight: 550;
+    font-size: 19px;
+}
+.principles > div {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    border-top: 1px solid #eeeef4;
+    padding-top: 8px;
+}
+.principles span {
+    font:
+        13px ui-monospace,
+        monospace;
+    color: #ac9dd3;
+}
+.about-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+.about-actions button {
+    color: #8975b6;
+    background: #f5f2fb;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 13px;
+    font-size: 16px;
+}
+.loading {
+    padding: 65px 10px;
+    color: #9a8cb7;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+}
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #e4def1;
+    border-top-color: #8c74c9;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+.not-found {
+    margin: 20px 5%;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+@media (min-width: 1550px) {
+    .topbar,
+    .intro,
+    #workspace,
+    .footer {
+        padding-left: calc((100vw - 1400px) / 2);
+    }
+}
+@media (max-width: 1050px) {
+    .brand-note,
+    .topbar > .live-dot {
+        display: none;
+    }
+    .topbar {
+        gap: 30px;
+    }
+    #workspace {
+        margin-right: calc(5% + 300px);
+    }
+    .inspector {
+        width: 275px;
+    }
+    .section-heading > .muted {
+        display: none;
+    }
+    .tools-bottom {
+        flex-wrap: wrap;
+    }
+}
+@media (max-width: 760px) {
+    .topbar {
+        height: 72px;
+        justify-content: space-between;
+        gap: 10px;
+    }
+    .brand {
+        font-size: 17px;
+    }
+    nav {
+        gap: 17px;
+    }
+    nav a {
+        font-size: 16px;
+    }
+    .intro {
+        margin-top: 35px;
+    }
+    h1 {
+        letter-spacing: -1px;
+    }
+    #workspace {
+        margin: 0 5% 30px;
+    }
+    .inspector {
+        position: static;
+        width: auto;
+        margin: 30px 5%;
+    }
+    #shell {
+        display: contents;
+    }
+    body {
+        display: flex;
+        flex-direction: column;
+    }
+    #workspace {
+        order: 2;
+    }
+    .inspector {
+        order: 3;
+    }
+    .footer {
+        order: 4;
+        gap: 20px;
+    }
+    .card {
+        padding: 20px;
+    }
+    .card-note {
+        margin-left: -20px;
+        margin-right: -20px;
+        padding: 14px 20px;
+    }
+    .detail-card .card-note {
+        margin-bottom: -20px;
+    }
+    .add-form {
+        flex-wrap: wrap;
+    }
+    .add-form input {
+        flex: 1;
+        min-width: 150px;
+    }
 }

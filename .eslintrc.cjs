@@ -115,12 +115,5 @@ module.exports = {
                 '@typescript-eslint/ban-ts-comment': 0,
             },
         },
-        {
-            // данные графа — сгенерированный массив на тысячи строк, поэтому лимит строк к ним не применяется
-            files: ['src/data/**/*.ts'],
-            rules: {
-                'max-lines': 0,
-            },
-        },
     ],
 };

@@ -1,5 +1,66 @@
 # ai-graph-map
 
+Браузерная лаборатория single-spa: todo SPA без backend и SSR.
+
+## Запуск
+
+Node.js: версия согласно `engines` в `package.json`.
+
+```sh
+npm install
+npm run dev
+```
+
+Откройте адрес Vite. Для production: `npm run build`, затем `npm run preview`.
+Production использует `/ai-graph-map/`. Хостинг должен перенаправлять неизвестные пути
+в `index.html`, иначе прямое открытие карточки даст серверный 404.
+
+## Что смотреть в коде
+
+- `src/main.tsx` — root config: `registerApplication`, ленивые импорты и условия активности.
+- `src/apps/*/entry.*` — отдельные lifecycle-точки входа. React и Vue используют адаптеры
+  single-spa; Angular явно создаёт и уничтожает `ApplicationRef`.
+- `src/shared/store.ts` — framework-agnostic singleton, immutable snapshots, подписки и localStorage.
+- `src/shared/navigation.ts` — ссылки, production base и переходы single-spa с History API.
+- `src/apps/about/entry.tsx` — React `use(Promise)` + Suspense, error boundary и повторный запрос.
+- `public/about.json` — данные «О нас»: никакого API. Задержка загрузки намеренная.
+- `vite.config.ts` — единая сборка с отдельными ленивыми модулями приложений.
+
+| Маршрут        | Активные приложения                                        |
+| -------------- | ---------------------------------------------------------- |
+| `/` и `/todos` | React-оболочка, React-список, Vue-форма/фильтры/статистика |
+| `/todos/:id`   | React-оболочка, Angular-карточка                           |
+| `/about`       | React-оболочка, React Suspense                             |
+
+Создайте задачу во Vue: она появится в React. Поменяйте checkbox в React:
+Vue-статистика обновится. Откройте карточку Angular, сохраните описание, нажмите
+«Назад», затем «Вперёд». В журнале справа видны состояния single-spa и источники изменений.
+Данные переживают reload; фильтр и журнал живут только в текущей сессии документа.
+
+### Границы демо
+
+Это настоящие single-spa приложения с независимым lifecycle, но **не независимые деплои**:
+Vite собирает единый граф модулей и сохраняет один экземпляр store. Здесь намеренно нет
+CDN, SystemJS, import map и нескольких dev-серверов. При переходе к раздельным сборкам
+нужно вынести shared-модули в external-зависимости и настроить import map.
+Angular standalone работает через JIT и zoneless change detection; Angular CLI, AOT и
+Zone.js здесь не требуются. Это учебный компромисс: JIT увеличивает размер Angular chunk.
+
+## Проверки демо
+
+```sh
+npm run check:logic
+npm run check-types
+npm run build
+npx playwright install chromium
+# В отдельном терминале: npm run dev
+npm run check:ui
+```
+
+`check:ui` использует уже запущенный сервер, не запускает свой. Другой адрес можно
+передать через `DEMO_URL`, включая production base при проверке preview.
+`npm run verify` также проверяет форматирование. `npm run lint` меняет файлы автофиксом.
+
 ## Правила работы
 
 Договорённости с владельцем, конвенции кода и правила проверки — в [`AGENTS.md`](./AGENTS.md).
