@@ -65,6 +65,15 @@ try {
         .first()
         .click();
     await page.getByRole('heading', { name: /Ваши задачи/ }).waitFor();
+    await page.getByRole('textbox', { name: 'Название новой задачи' }).fill('Проверка повторного монтирования');
+    await page.getByRole('button', { name: '+ Добавить' }).click();
+    await page.getByRole('link', { name: /Проверка повторного монтирования/ }).waitFor();
+    const journal = page.getByRole('list', { name: 'Журнал событий' });
+    assert.match(await journal.locator('li').first().innerText(), /Общий store: задача создана/);
+    await page.getByRole('checkbox', { name: 'Выполнено: Проверка повторного монтирования', exact: true }).check();
+    assert.match(await page.getByTestId('vue-stats').innerText(), /3 из 5/);
+    assert.match(await journal.locator('li').first().innerText(), /Общий store: задача обновлена/);
+    await page.getByRole('button', { name: 'Удалить: Проверка повторного монтирования', exact: true }).click();
     await page.getByRole('button', { name: 'Удалить: Браузерная проверка', exact: true }).click();
     assert.equal(await task.count(), 0);
     const prefix = new URL(base).pathname.replace(/\/$/, '');

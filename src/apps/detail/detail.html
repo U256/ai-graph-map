@@ -1,0 +1,23 @@
+<section class="card detail-card">
+    <a class="back-link" [href]="back" (click)="navigate($event)">← К списку задач</a>
+    <div class="section-heading">
+        <div>
+            <span class="framework angular">ANGULAR</span>
+            <h2>Детали имеют значение</h2>
+        </div>
+    </div>
+    @if (todo(); as item) {
+    <form (submit)="save($event, title.value, description.value, done.checked)">
+        <label>Название<input #title [value]="item.title" required maxlength="160" /></label>
+        <label>Описание<textarea #description [value]="item.description" rows="5"></textarea></label>
+        <label class="checkbox-label"><input #done type="checkbox" [checked]="item.done" /> Задача выполнена</label>
+        <button class="primary" type="submit">Сохранить изменения</button>
+        @if (savedTodo() === item) {
+        <p role="status" class="saved">Сохранено. React и Vue увидят изменения при возвращении.</p>
+        }
+    </form>
+    } @else {
+    <p>Задача не найдена. Возможно, она была удалена.</p>
+    }
+    <div class="card-note">Angular загружен по требованию. Кнопки «Назад» и «Вперёд» работают без перезагрузки.</div>
+</section>

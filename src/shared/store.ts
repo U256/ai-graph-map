@@ -49,16 +49,10 @@ function restore(): Todo[] {
     return initial;
 }
 let state = { todos: restore(), filter: 'all' as Filter };
-let events: string[] = [];
 const listeners = new Set<() => void>();
-const eventListeners = new Set<() => void>();
 /** Стабильная ссылка нужна useSyncExternalStore. */
 export function getSnapshot() {
     return state;
-}
-/** Журнал наблюдается отдельно от данных задач. */
-export function getEvents() {
-    return events;
 }
 /** Отписка обязательна при размонтировании. */
 export function subscribe(listener: () => void) {
@@ -67,25 +61,12 @@ export function subscribe(listener: () => void) {
         listeners.delete(listener);
     };
 }
-/** Ограничиваем память при длинной сессии. */
-export function log(message: string) {
-    events = [`${new Date().toLocaleTimeString('ru-RU')} · ${message}`, ...events].slice(0, 35);
-    eventListeners.forEach((listener) => listener());
-}
-/** Lifecycle-события не должны обновлять список задач. */
-export function subscribeEvents(listener: () => void) {
-    eventListeners.add(listener);
-    return () => {
-        eventListeners.delete(listener);
-    };
-}
-function publish(source: string) {
+function publish() {
     try {
         localStorage.setItem(key, JSON.stringify(state.todos));
     } catch {
         /* Работаем в памяти, если storage недоступен. */
     }
-    log(source);
     listeners.forEach((listener) => listener());
 }
 /** Проверка ввода едина для фреймворков. */
@@ -95,21 +76,21 @@ export function addTodo(title: string) {
         ...state,
         todos: [...state.todos, { id: crypto.randomUUID(), title: title.trim(), description: '', done: false }],
     };
-    publish('Vue → задача создана → React обновлён');
+    publish();
 }
 /** Неизменяемый snapshot позволяет React обнаружить обновление. */
-export function updateTodo(id: string, patch: Partial<Pick<Todo, 'title' | 'description' | 'done'>>, source: string) {
+export function updateTodo(id: string, patch: Partial<Pick<Todo, 'title' | 'description' | 'done'>>) {
     if (patch.title !== undefined && !patch.title.trim()) return;
     state = { ...state, todos: state.todos.map((todo) => (todo.id === id ? { ...todo, ...patch } : todo)) };
-    publish(`${source} → задача обновлена → общий store`);
+    publish();
 }
 /** Удаление сразу отражается в Vue-статистике. */
 export function removeTodo(id: string) {
     state = { ...state, todos: state.todos.filter((todo) => todo.id !== id) };
-    publish('React → задача удалена → Vue обновлён');
+    publish();
 }
 /** Потребитель фильтра находится в другом приложении. */
 export function setFilter(filter: Filter) {
     state = { ...state, filter };
-    publish(`Vue → фильтр ${filter} → React`);
+    publish();
 }

@@ -1,6 +1,16 @@
 /* обязан идти первым: @import до остальных правил */
 @import 'normalize.css';
 
+/* Скроллбар страницы принадлежит корню, а не body. */
+html,
+body {
+    scrollbar-gutter: stable;
+}
+
+html {
+    overflow-y: scroll;
+}
+
 body {
     font-size: 16px;
     font-family:
@@ -140,7 +150,7 @@ h1 span {
     color: #8a8c98;
 }
 #workspace {
-    margin: 0 calc(5% + 355px) 90px 5%;
+    margin: 0 calc(5% + 450px) 90px 5%;
 }
 .card {
     background: white;
@@ -311,7 +321,7 @@ input[type='checkbox'] {
     position: absolute;
     top: 144px;
     right: 5%;
-    width: 325px;
+    width: 420px;
     background: #fff;
     border: 1px solid #e6e7ee;
     border-radius: 13px;

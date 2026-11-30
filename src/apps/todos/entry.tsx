@@ -1,10 +1,10 @@
-import { useSyncExternalStore } from 'react';
 import { follow, href } from '../../shared/navigation';
 import { reactLifecycle } from '../../shared/react-lifecycle';
-import { getSnapshot, removeTodo, subscribe, updateTodo } from '../../shared/store';
+import { removeTodo, updateTodo } from '../../shared/store';
+import { useTodos } from '../../shared/use-todos';
 
 function Todos() {
-    const { todos, filter } = useSyncExternalStore(subscribe, getSnapshot);
+    const { todos, filter } = useTodos();
     const visible = todos.filter((todo) => filter === 'all' || (filter === 'done' ? todo.done : !todo.done));
     return (
         <section className="card todo-card">
@@ -24,7 +24,7 @@ function Todos() {
                             aria-label={`Выполнено: ${todo.title}`}
                             type="checkbox"
                             checked={todo.done}
-                            onChange={() => updateTodo(todo.id, { done: !todo.done }, 'React')}
+                            onChange={() => updateTodo(todo.id, { done: !todo.done })}
                         />
                         <a href={href(`/todos/${todo.id}`)} onClick={(event) => follow(event, `/todos/${todo.id}`)}>
                             <strong>{todo.title}</strong>

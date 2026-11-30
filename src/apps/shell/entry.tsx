@@ -1,11 +1,12 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { getAppNames, getAppStatus } from 'single-spa';
+import { getEvents, subscribeEvents } from '../../shared/diagnostics';
 import { follow, href, route } from '../../shared/navigation';
 import { reactLifecycle } from '../../shared/react-lifecycle';
-import { getEvents, getSnapshot, subscribe, subscribeEvents } from '../../shared/store';
+import { useTodos } from '../../shared/use-todos';
 
 function Shell() {
-    const state = useSyncExternalStore(subscribe, getSnapshot);
+    const state = useTodos();
     const events = useSyncExternalStore(subscribeEvents, getEvents);
     const [path, setPath] = useState(route());
     useEffect(() => {

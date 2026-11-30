@@ -1,7 +1,7 @@
-import { addErrorHandler, getAppNames, getAppStatus, registerApplication, start } from 'single-spa';
+import { addErrorHandler, registerApplication, start } from 'single-spa';
 import './index.css';
+import { log, observeApplications } from './shared/diagnostics';
 import { route } from './shared/navigation';
-import { log } from './shared/store';
 
 const applications = [
     {
@@ -33,7 +33,6 @@ const applications = [
 ];
 applications.forEach((application) => registerApplication(application));
 addErrorHandler((error) => log(`Ошибка single-spa: ${error.message}`));
-window.addEventListener('single-spa:app-change', () => {
-    getAppNames().forEach((name) => log(`${name}: ${getAppStatus(name)}`));
-});
+const stopDiagnostics = observeApplications();
+import.meta.hot?.dispose(stopDiagnostics);
 start({ urlRerouteOnly: true });

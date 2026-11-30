@@ -24,7 +24,7 @@ store.addTodo('  Проверка Vue → React  ');
 const added = store.getSnapshot().todos.at(-1);
 assert.equal(added.title, 'Проверка Vue → React');
 assert.equal(start.todos.length + 1, store.getSnapshot().todos.length);
-store.updateTodo(added.id, { done: true, description: 'Из Angular' }, 'Angular');
+store.updateTodo(added.id, { done: true, description: 'Из Angular' });
 assert.equal(store.getSnapshot().todos.at(-1).done, true);
 assert.equal(added.done, false);
 store.setFilter('done');

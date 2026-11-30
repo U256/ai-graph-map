@@ -21,6 +21,11 @@ Production использует `/ai-graph-map/`. Хостинг должен п
 - `src/apps/*/entry.*` — отдельные lifecycle-точки входа. React и Vue используют адаптеры
   single-spa; Angular явно создаёт и уничтожает `ApplicationRef`.
 - `src/shared/store.ts` — framework-agnostic singleton, immutable snapshots, подписки и localStorage.
+- `src/shared/diagnostics.ts` — внешний наблюдатель состояния и single-spa; store не знает о журнале.
+- `src/apps/tools/Tools.vue` — обычный Vue SFC с `v-model` и шаблоном; entry содержит только lifecycle.
+- `src/apps/detail/Detail.ts` и `detail.html` — standalone Angular-компонент и шаблон, отдельно от запуска.
+- `src/shared/use-todos.ts`, `src/apps/tools/use-todos.ts`, `src/apps/detail/todo-state.ts` —
+  адаптеры подписки для React, Vue и Angular с очисткой при размонтировании.
 - `src/shared/navigation.ts` — ссылки, production base и переходы single-spa с History API.
 - `src/apps/about/entry.tsx` — React `use(Promise)` + Suspense, error boundary и повторный запрос.
 - `public/about.json` — данные «О нас»: никакого API. Задержка загрузки намеренная.
@@ -34,7 +39,7 @@ Production использует `/ai-graph-map/`. Хостинг должен п
 
 Создайте задачу во Vue: она появится в React. Поменяйте checkbox в React:
 Vue-статистика обновится. Откройте карточку Angular, сохраните описание, нажмите
-«Назад», затем «Вперёд». В журнале справа видны состояния single-spa и источники изменений.
+«Назад», затем «Вперёд». В журнале справа видны состояния single-spa и изменения общего store.
 Данные переживают reload; фильтр и журнал живут только в текущей сессии документа.
 
 ### Границы демо
@@ -57,6 +62,9 @@ npx playwright install chromium
 npm run check:ui
 ```
 
+`check-types` проверяет TypeScript и Vue-шаблоны через vue-tsc. Angular использует JIT,
+поэтому его шаблон проверяется браузерными сценариями, а не Angular AOT-компилятором.
+
 `check:ui` использует уже запущенный сервер, не запускает свой. Другой адрес можно
 передать через `DEMO_URL`, включая production base при проверке preview.
 `npm run verify` также проверяет форматирование. `npm run lint` меняет файлы автофиксом.
@@ -75,7 +83,7 @@ npm run check:ui
 Prettier и ESLint (airbnb + airbnb-typescript) — настройки в `.prettierrc.mjs` и `.eslintrc.cjs`.
 Конфигурацию и существующий стиль не менять по вкусу; отключение правил согласовывать с владельцем.
 
-- Компоненты — с именованными экспортами, без default-экспорта.
+- Компоненты — с именованными экспортами; Vue SFC использует стандартный `script setup`.
 - Комментарии, JSDoc и тексты интерфейса — по-русски.
 - JSDoc — на каждом экспорте; комментарии объясняют причины, а не пересказывают код.
 - Типы импортируются через `import type`.
