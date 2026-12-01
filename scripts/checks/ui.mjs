@@ -11,6 +11,11 @@ try {
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(base);
     await page.getByRole('heading', { name: /Ваши задачи/ }).waitFor();
+    await page
+        .locator('.app-statuses > div')
+        .filter({ hasText: 'vue-tools' })
+        .getByText('MOUNTED', { exact: true })
+        .waitFor();
     assert.equal(
         requests.some((url) => url.includes('/apps/detail/')),
         false,
@@ -43,13 +48,23 @@ try {
     await page.getByRole('heading', { name: 'Детали имеют значение' }).waitFor();
     assert.equal(await page.getByRole('textbox', { name: 'Описание', exact: true }).inputValue(), 'Изменено в Angular');
     assert.equal(page.url(), detailUrl);
+    const angularHost = await page.locator('todo-detail').elementHandle();
     await page.evaluate(() => {
         history.pushState(null, '', new URL('third', window.location.href));
+        window.dispatchEvent(new PopStateEvent('popstate'));
     });
     await page.getByRole('textbox', { name: 'Название', exact: true }).filter({ visible: true }).waitFor();
     await page.waitForFunction(() => document.querySelector('todo-detail input')?.value === 'Открыть Angular-карточку');
+    assert.equal(await angularHost.evaluate((host) => host === document.querySelector('todo-detail')), true);
     await page.goBack();
     await page.waitForFunction(() => document.querySelector('todo-detail input')?.value === 'Браузерная проверка');
+    await page.getByRole('link', { name: '← К списку задач' }).click();
+    await page.getByRole('heading', { name: /Ваши задачи/ }).waitFor();
+    await page
+        .locator('.app-statuses > div')
+        .filter({ hasText: 'angular-detail' })
+        .getByText('NOT_MOUNTED', { exact: true })
+        .waitFor();
     await page.getByRole('link', { name: 'О нас ↗' }).click();
     await page.getByRole('status').filter({ hasText: 'Загружаем' }).waitFor();
     await page.getByRole('heading', { name: 'Не монолит. И не разрозненные острова.' }).waitFor();

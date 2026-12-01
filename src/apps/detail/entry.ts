@@ -1,23 +1,51 @@
 import '@angular/compiler';
 import type { ApplicationRef } from '@angular/core';
-import { provideZonelessChangeDetection } from '@angular/core';
-import { bootstrapApplication } from '@angular/platform-browser';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
+import { createApplication } from '@angular/platform-browser';
+import type { ParcelProps } from 'single-spa';
+import type { DetailProps } from '../../shared/parcels';
 import { Detail } from './Detail';
+import { DetailContext } from './todo-state';
 
 let application: ApplicationRef | undefined;
-/** JIT нужен только учебной standalone-карточке, без CLI и SSR. */
+const context = signal<DetailProps>({ id: '', back: '', navigate: () => {} });
+
+function setContext(props: Partial<DetailProps>) {
+    if (!props.id || !props.back || !props.navigate) throw new Error('Не переданы props Angular-карточки');
+    context.set({ id: props.id, back: props.back, navigate: props.navigate });
+}
+
+/** JIT загружается только вместе с parcel карточки. */
 export async function bootstrap() {
-    // Компилятор уже загружен вместе с ленивым модулем, дополнительных ресурсов нет.
     return undefined;
 }
-/** Single-spa владеет контейнером, Angular — только своим host-элементом. */
-export async function mount() {
-    document.getElementById('page')!.appendChild(document.createElement('todo-detail'));
-    application = await bootstrapApplication(Detail, { providers: [provideZonelessChangeDetection()] });
+
+/** Host-элемент принадлежит контейнеру parcel, глобальные DOM-слоты не нужны. */
+export async function mount(props: ParcelProps & Partial<DetailProps>) {
+    setContext(props);
+    const host = document.createElement('todo-detail');
+    props.domElement.appendChild(host);
+    try {
+        application = await createApplication({
+            providers: [provideZonelessChangeDetection(), { provide: DetailContext, useValue: context.asReadonly() }],
+        });
+        application.bootstrap(Detail, host);
+    } catch (error) {
+        application?.destroy();
+        application = undefined;
+        host.remove();
+        throw error;
+    }
 }
+
+/** React Router обновляет id без пересоздания Angular-приложения. */
+export async function update(props: Partial<DetailProps>) {
+    setContext(props);
+}
+
 /** Destroy освобождает подписки и Angular views при переходе. */
-export async function unmount() {
+export async function unmount(props: ParcelProps) {
     application?.destroy();
     application = undefined;
-    document.getElementById('page')!.replaceChildren();
+    props.domElement.replaceChildren();
 }

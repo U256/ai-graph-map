@@ -1,5 +1,4 @@
 import { Component, inject, signal } from '@angular/core';
-import { follow, href } from '../../shared/navigation';
 import template from './detail.html?raw';
 import { TodoState } from './todo-state';
 
@@ -12,12 +11,12 @@ export class Detail {
 
     savedTodo = signal<ReturnType<typeof this.todo> | undefined>(undefined);
 
-    backPath = '/todos';
-
-    back = href(this.backPath);
+    context = this.state.context;
 
     navigate(event: MouseEvent) {
-        follow(event, this.backPath);
+        if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        this.context().navigate();
     }
 
     save(event: Event, title: string, description: string, done: boolean) {

@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { Component, Suspense, use, useState } from 'react';
-import { reactLifecycle } from '../../shared/react-lifecycle';
 
 interface AboutData {
     title: string;
@@ -54,7 +53,8 @@ class DataBoundary extends Component<{ children: ReactNode }, { error: boolean }
         return error ? <p role="alert">Не удалось загрузить данные. Нажмите «Загрузить снова».</p> : children;
     }
 }
-function About() {
+/** Promise стабилен между попытками рендера suspending-компонента. */
+export function About() {
     const [request, setRequest] = useState(() => ({ id: 0, resource: loadData(false) }));
     function reload(fail: boolean) {
         setRequest({ id: request.id + 1, resource: loadData(fail) });
@@ -94,5 +94,3 @@ function About() {
         </section>
     );
 }
-/** Promise создаётся вне suspending-компонента и стабилен между его попытками рендера. */
-export const { bootstrap, mount, unmount } = reactLifecycle(About, 'page');

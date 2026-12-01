@@ -1,29 +1,27 @@
-import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
-import { route } from '../../shared/navigation';
+import type { Signal } from '@angular/core';
+import { computed, DestroyRef, inject, Injectable, InjectionToken, signal } from '@angular/core';
+import type { DetailProps } from '../../shared/parcels';
 import type { Todo } from '../../shared/store';
-import { getSnapshot, subscribe, updateTodo } from '../../shared/store';
+import Store from '../../shared/store';
+
+/** Props обновляются host-приложением без глобальных обработчиков маршрута. */
+export const DetailContext = new InjectionToken<Signal<DetailProps>>('DetailContext');
 
 /** Компонент читает signals, а детали межфреймворковой подписки остаются в адаптере. */
 @Injectable()
 export class TodoState {
-    private snapshot = signal(getSnapshot());
+    private snapshot = signal(Store.getSnapshot());
 
-    private path = signal(route());
+    context = inject(DetailContext);
 
-    todo = computed(() => this.snapshot().todos.find((todo) => todo.id === this.path().split('/')[2]));
+    todo = computed(() => this.snapshot().todos.find((todo) => todo.id === this.context().id));
 
     constructor() {
-        const stop = subscribe(() => this.snapshot.set(getSnapshot()));
-        const updateRoute = () => this.path.set(route());
-        window.addEventListener('single-spa:routing-event', updateRoute);
-        inject(DestroyRef).onDestroy(() => {
-            stop();
-            window.removeEventListener('single-spa:routing-event', updateRoute);
-        });
+        inject(DestroyRef).onDestroy(Store.subscribe(() => this.snapshot.set(Store.getSnapshot())));
     }
 
     save(patch: Pick<Todo, 'title' | 'description' | 'done'>) {
         const todo = this.todo();
-        if (todo) updateTodo(todo.id, patch);
+        if (todo) Store.updateTodo(todo.id, patch);
     }
 }

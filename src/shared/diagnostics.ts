@@ -1,5 +1,4 @@
-import { getAppNames, getAppStatus } from 'single-spa';
-import { getSnapshot, subscribe } from './store';
+import Store from './store';
 
 let events: string[] = [];
 const listeners = new Set<() => void>();
@@ -24,20 +23,36 @@ export function log(message: string) {
 }
 
 /** Оболочка подключает диагностику снаружи; store ничего о ней не знает. */
-export function observeApplications() {
-    let previous = getSnapshot();
-    const stop = subscribe(() => {
-        const next = getSnapshot();
+export function observeStore() {
+    let previous = Store.getSnapshot();
+    const stop = Store.subscribe(() => {
+        const next = Store.getSnapshot();
         if (next.filter !== previous.filter) log(`Общий store: фильтр → ${next.filter}`);
         else if (next.todos.length > previous.todos.length) log('Общий store: задача создана');
         else if (next.todos.length < previous.todos.length) log('Общий store: задача удалена');
         else log('Общий store: задача обновлена');
         previous = next;
     });
-    const report = () => getAppNames().forEach((name) => log(`${name}: ${getAppStatus(name)}`));
-    window.addEventListener('single-spa:app-change', report);
-    return () => {
-        stop();
-        window.removeEventListener('single-spa:app-change', report);
-    };
+    return stop;
 }
+
+let parcels = { 'vue-tools': 'NOT_LOADED', 'angular-detail': 'NOT_LOADED' };
+/** Панель наблюдает lifecycle parcels, а не несуществующие route-based applications. */
+export function getParcels() {
+    return parcels;
+}
+/** Статус меняется только по фактическим этапам lifecycle. */
+export function setParcelStatus(name: keyof typeof parcels, status: string) {
+    parcels = { ...parcels, [name]: status };
+    log(`${name}: ${status}`);
+}
+
+const Diagnostics = {
+    getEvents,
+    subscribeEvents,
+    log,
+    observeStore,
+    getParcels,
+    setParcelStatus,
+};
+export default Diagnostics;

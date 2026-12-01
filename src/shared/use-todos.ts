@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react';
-import { getSnapshot, subscribe } from './store';
+import Store from './store';
 
 /** React получает общий snapshot без собственной копии состояния. */
 export function useTodos() {
-    return useSyncExternalStore(subscribe, getSnapshot);
+    return useSyncExternalStore(Store.subscribe, Store.getSnapshot);
 }

@@ -1,42 +1,29 @@
-import { useEffect, useState, useSyncExternalStore } from 'react';
-import { getAppNames, getAppStatus } from 'single-spa';
-import { getEvents, subscribeEvents } from '../../shared/diagnostics';
-import { follow, href, route } from '../../shared/navigation';
-import { reactLifecycle } from '../../shared/react-lifecycle';
+import { useSyncExternalStore } from 'react';
+import { Link, Outlet, useLocation } from 'react-router-dom';
+import Diagnostics from '../../shared/diagnostics';
+import Navigation from '../../shared/navigation';
 import { useTodos } from '../../shared/use-todos';
 
-function Shell() {
+/** Оболочка остаётся смонтированной, React Router меняет только Outlet. */
+export function Shell() {
     const state = useTodos();
-    const events = useSyncExternalStore(subscribeEvents, getEvents);
-    const [path, setPath] = useState(route());
-    useEffect(() => {
-        const update = () => setPath(route());
-        window.addEventListener('single-spa:routing-event', update);
-        return () => window.removeEventListener('single-spa:routing-event', update);
-    }, []);
-    const unknown = path !== '/todos' && path !== '/about' && !/^\/todos\/[^/]+$/.test(path);
+    const events = useSyncExternalStore(Diagnostics.subscribeEvents, Diagnostics.getEvents);
+    const { pathname: path } = useLocation();
+    const parcels = useSyncExternalStore(Diagnostics.subscribeEvents, Diagnostics.getParcels);
     return (
         <>
             <header className="topbar">
-                <a className="brand" href={href('/todos')} onClick={(event) => follow(event, '/todos')}>
+                <Link className="brand" to="/todos">
                     <span className="brand-icon">✓</span> микрозадачи
                     <span className="brand-note">/ single-spa lab</span>
-                </a>
+                </Link>
                 <nav aria-label="Основная навигация">
-                    <a
-                        aria-current={path.startsWith('/todos') ? 'page' : undefined}
-                        href={href('/todos')}
-                        onClick={(event) => follow(event, '/todos')}
-                    >
+                    <Link aria-current={path === '/' || path.startsWith('/todos') ? 'page' : undefined} to="/todos">
                         Задачи <span className="count">{state.todos.length}</span>
-                    </a>
-                    <a
-                        aria-current={path === '/about' ? 'page' : undefined}
-                        href={href('/about')}
-                        onClick={(event) => follow(event, '/about')}
-                    >
+                    </Link>
+                    <Link aria-current={path === '/about' ? 'page' : undefined} to="/about">
                         О нас ↗
-                    </a>
+                    </Link>
                 </nav>
                 <span className="live-dot">SPA · без перезагрузок</span>
             </header>
@@ -58,15 +45,13 @@ function Shell() {
                     <span className="eyebrow">ПОД КАПОТОМ</span>
                     <span className="live-dot">live</span>
                 </div>
-                <h2>Оркестр приложений</h2>
-                <code className="current-route">{href(path)}</code>
+                <h2>React-host и parcels</h2>
+                <code className="current-route">{Navigation.href(path)}</code>
                 <div className="app-statuses">
-                    {getAppNames().map((name) => (
+                    {Object.entries(parcels).map(([name, status]) => (
                         <div key={name}>
                             <span>{name}</span>
-                            <small className={getAppStatus(name) === 'MOUNTED' ? 'mounted' : ''}>
-                                {getAppStatus(name)}
-                            </small>
+                            <small className={status === 'MOUNTED' ? 'mounted' : ''}>{status}</small>
                         </div>
                     ))}
                 </div>
@@ -77,18 +62,14 @@ function Shell() {
                         <li key={`${events.length - index}-${event}`}>{event}</li>
                     ))}
                 </ol>
-                <div className="inspector-footer">● браузер → single-spa → приложение</div>
+                <div className="inspector-footer">● React Router → React → single-spa parcel</div>
             </aside>
-            {unknown && (
-                <section className="not-found">
-                    <h2>Страница не найдена</h2>
-                    <a href={href('/todos')} onClick={(event) => follow(event, '/todos')}>
-                        Вернуться к задачам
-                    </a>
-                </section>
-            )}
+            <main id="workspace">
+                <Outlet />
+            </main>
+            <footer className="footer">
+                Создано для любопытства. <span>React + Vue + Angular / только клиент</span>
+            </footer>
         </>
     );
 }
-/** Оболочка остаётся смонтированной при переходах. */
-export const { bootstrap, mount, unmount } = reactLifecycle(Shell, 'shell');

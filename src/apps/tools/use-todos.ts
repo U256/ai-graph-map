@@ -1,12 +1,12 @@
 import { onScopeDispose, readonly, shallowRef } from 'vue';
-import { getSnapshot, subscribe } from '../../shared/store';
+import Store from '../../shared/store';
 
 /** Подписка живёт ровно столько, сколько Vue effect scope компонента. */
 export function useTodos() {
-    const state = shallowRef(getSnapshot());
+    const state = shallowRef(Store.getSnapshot());
     onScopeDispose(
-        subscribe(() => {
-            state.value = getSnapshot();
+        Store.subscribe(() => {
+            state.value = Store.getSnapshot();
         }),
     );
     return readonly(state);

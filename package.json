@@ -28,6 +28,7 @@
         "normalize.css": "^8.0.1",
         "react": "^19.2.8",
         "react-dom": "^19.2.8",
+        "react-router-dom": "^7.18.7",
         "rxjs": "^7.8.2",
         "single-spa": "^6.0.3",
         "single-spa-react": "^6.0.2",

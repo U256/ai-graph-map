@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { Filter } from '../../shared/store';
-import { addTodo, setFilter } from '../../shared/store';
+import Store from '../../shared/store';
 import { useTodos } from './use-todos';
 
 const state = useTodos();
@@ -14,7 +14,7 @@ const filters: { value: Filter; label: string }[] = [
 ];
 
 function submit() {
-    addTodo(title.value);
+    Store.addTodo(title.value);
     title.value = '';
 }
 </script>
@@ -45,7 +45,7 @@ function submit() {
                     :key="filter.value"
                     type="button"
                     :aria-pressed="state.filter === filter.value"
-                    @click="setFilter(filter.value)"
+                    @click="Store.setFilter(filter.value)"
                 >
                     {{ filter.label }}
                 </button>

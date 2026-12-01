@@ -94,3 +94,7 @@ export function setFilter(filter: Filter) {
     state = { ...state, filter };
     publish();
 }
+
+/** Общий сервис доступен фреймворкам через явный модульный API. */
+const Store = { getSnapshot, subscribe, addTodo, updateTodo, removeTodo, setFilter };
+export default Store;

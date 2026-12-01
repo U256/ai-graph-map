@@ -17,21 +17,23 @@ Production использует `/ai-graph-map/`. Хостинг должен п
 
 ## Что смотреть в коде
 
-- `src/main.tsx` — root config: `registerApplication`, ленивые импорты и условия активности.
-- `src/apps/*/entry.*` — отдельные lifecycle-точки входа. React и Vue используют адаптеры
-  single-spa; Angular явно создаёт и уничтожает `ApplicationRef`.
+- `src/main.tsx` — запуск React-host и BrowserRouter.
+- `src/App.tsx` — маршруты в JSX: React выбирает страницы и встраивает Vue/Angular parcels.
+- `src/shared/parcels.ts` — ленивые загрузчики и диагностика lifecycle parcels.
+- `src/apps/{tools,detail}/entry.ts` — lifecycle Vue и Angular; контейнер приходит от React,
+  Angular получает id и callback навигации через props, а не читает URL.
 - `src/shared/store.ts` — framework-agnostic singleton, immutable snapshots, подписки и localStorage.
-- `src/shared/diagnostics.ts` — внешний наблюдатель состояния и single-spa; store не знает о журнале.
+- `src/shared/diagnostics.ts` — внешний наблюдатель состояния и lifecycle parcels; store не знает о журнале.
 - `src/apps/tools/Tools.vue` — обычный Vue SFC с `v-model` и шаблоном; entry содержит только lifecycle.
 - `src/apps/detail/Detail.ts` и `detail.html` — standalone Angular-компонент и шаблон, отдельно от запуска.
 - `src/shared/use-todos.ts`, `src/apps/tools/use-todos.ts`, `src/apps/detail/todo-state.ts` —
   адаптеры подписки для React, Vue и Angular с очисткой при размонтировании.
-- `src/shared/navigation.ts` — ссылки, production base и переходы single-spa с History API.
+- `src/shared/navigation.ts` — ссылки с production base для Angular.
 - `src/apps/about/entry.tsx` — React `use(Promise)` + Suspense, error boundary и повторный запрос.
 - `public/about.json` — данные «О нас»: никакого API. Задержка загрузки намеренная.
 - `vite.config.ts` — единая сборка с отдельными ленивыми модулями приложений.
 
-| Маршрут        | Активные приложения                                        |
+| Маршрут        | Содержимое React-host                                      |
 | -------------- | ---------------------------------------------------------- |
 | `/` и `/todos` | React-оболочка, React-список, Vue-форма/фильтры/статистика |
 | `/todos/:id`   | React-оболочка, Angular-карточка                           |
@@ -39,12 +41,12 @@ Production использует `/ai-graph-map/`. Хостинг должен п
 
 Создайте задачу во Vue: она появится в React. Поменяйте checkbox в React:
 Vue-статистика обновится. Откройте карточку Angular, сохраните описание, нажмите
-«Назад», затем «Вперёд». В журнале справа видны состояния single-spa и изменения общего store.
+«Назад», затем «Вперёд». В журнале справа видны состояния parcels и изменения общего store.
 Данные переживают reload; фильтр и журнал живут только в текущей сессии документа.
 
 ### Границы демо
 
-Это настоящие single-spa приложения с независимым lifecycle, но **не независимые деплои**:
+Это React-host со встроенными single-spa parcels, **не набор route-based applications и не независимые деплои**:
 Vite собирает единый граф модулей и сохраняет один экземпляр store. Здесь намеренно нет
 CDN, SystemJS, import map и нескольких dev-серверов. При переходе к раздельным сборкам
 нужно вынести shared-модули в external-зависимости и настроить import map.
@@ -87,4 +89,7 @@ Prettier и ESLint (airbnb + airbnb-typescript) — настройки в `.pret
 - Комментарии, JSDoc и тексты интерфейса — по-русски.
 - JSDoc — на каждом экспорте; комментарии объясняют причины, а не пересказывают код.
 - Типы импортируются через `import type`.
+- Сервисы используются через модульный API: `Diagnostics.log(...)`, `Store.addTodo(...)`.
+  Собственные сервисы имеют default-объект; библиотеки без default API — namespace import
+  (`import * as SingleSpa`). Компоненты сохраняют именованные экспорты.
 - Логику отделять от отрисовки; модули делить по ответственности, а не ужимать ради лимитов линтера.

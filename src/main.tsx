@@ -1,38 +1,17 @@
-import { addErrorHandler, registerApplication, start } from 'single-spa';
+import * as ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import { App } from './App';
 import './index.css';
-import { log, observeApplications } from './shared/diagnostics';
-import { route } from './shared/navigation';
+import Diagnostics from './shared/diagnostics';
 
-const applications = [
-    {
-        name: 'react-shell', //
-        app: () => import('./apps/shell/entry'),
-        activeWhen: () => true,
-    },
-    {
-        name: 'react-todos', //
-        app: () => import('./apps/todos/entry'),
-        activeWhen: () => route() === '/todos',
-    },
-    {
-        name: 'vue-tools', //
-        app: () => import('./apps/tools/entry'),
-        activeWhen: () => route() === '/todos',
-    },
-    {
-        name: 'angular-detail', //
-
-        app: () => import('./apps/detail/entry'),
-        activeWhen: () => /^\/todos\/[^/]+$/.test(route()),
-    },
-    {
-        name: 'react-about', //
-        app: () => import('./apps/about/entry'),
-        activeWhen: () => route() === '/about',
-    },
-];
-applications.forEach((application) => registerApplication(application));
-addErrorHandler((error) => log(`Ошибка single-spa: ${error.message}`));
-const stopDiagnostics = observeApplications();
-import.meta.hot?.dispose(stopDiagnostics);
-start({ urlRerouteOnly: true });
+const stopDiagnostics = Diagnostics.observeStore();
+const root = ReactDOM.createRoot(document.getElementById('root')!);
+root.render(
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <App />
+    </BrowserRouter>,
+);
+import.meta.hot?.dispose(() => {
+    stopDiagnostics();
+    root.unmount();
+});

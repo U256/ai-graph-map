@@ -564,7 +564,7 @@ textarea {
         width: auto;
         margin: 30px 5%;
     }
-    #shell {
+    #root {
         display: contents;
     }
     body {

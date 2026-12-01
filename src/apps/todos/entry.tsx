@@ -1,9 +1,9 @@
-import { follow, href } from '../../shared/navigation';
-import { reactLifecycle } from '../../shared/react-lifecycle';
-import { removeTodo, updateTodo } from '../../shared/store';
+import { Link } from 'react-router-dom';
+import Store from '../../shared/store';
 import { useTodos } from '../../shared/use-todos';
 
-function Todos() {
+/** Список остаётся обычным React-компонентом внутри host. */
+export function Todos() {
     const { todos, filter } = useTodos();
     const visible = todos.filter((todo) => filter === 'all' || (filter === 'done' ? todo.done : !todo.done));
     return (
@@ -24,17 +24,17 @@ function Todos() {
                             aria-label={`Выполнено: ${todo.title}`}
                             type="checkbox"
                             checked={todo.done}
-                            onChange={() => updateTodo(todo.id, { done: !todo.done })}
+                            onChange={() => Store.updateTodo(todo.id, { done: !todo.done })}
                         />
-                        <a href={href(`/todos/${todo.id}`)} onClick={(event) => follow(event, `/todos/${todo.id}`)}>
+                        <Link to={`/todos/${todo.id}`}>
                             <strong>{todo.title}</strong>
                             <span>{todo.description || 'Добавьте описание в карточке Angular'}</span>
-                        </a>
+                        </Link>
                         <button
                             className="icon-button"
                             type="button"
                             aria-label={`Удалить: ${todo.title}`}
-                            onClick={() => removeTodo(todo.id)}
+                            onClick={() => Store.removeTodo(todo.id)}
                         >
                             ×
                         </button>
@@ -44,10 +44,8 @@ function Todos() {
             </div>
             {!visible.length && <p className="empty">Здесь пока пусто. Создайте задачу или измените фильтр.</p>}
             <div className="card-note">
-                <span>↗</span> Откройте задачу — управление перейдёт Angular. React и Vue размонтируются.
+                <span>↗</span> Откройте задачу — управление перейдёт Angular. Список React и Vue parcel размонтируются.
             </div>
         </section>
     );
 }
-/** Список активен только на общем экране с Vue. */
-export const { bootstrap, mount, unmount } = reactLifecycle(Todos, 'page');
