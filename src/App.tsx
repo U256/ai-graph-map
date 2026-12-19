@@ -1,73 +1,22 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
-import { Link, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import * as SingleSpa from 'single-spa';
-import Parcel from 'single-spa-react/parcel';
+import { lazy } from 'react';
+import { Route, Routes } from 'react-router-dom';
 import { Shell } from './apps/shell/entry';
-import { Todos } from './apps/todos/entry';
-import Navigation from './shared/navigation';
-import ParcelList from './shared/parcels';
 
-const AboutPage = lazy(() => import('./apps/about/entry').then((module) => ({ default: module.About })));
-
-function ToolsPage() {
-    const [error, setError] = useState<Error>();
-    return (
-        <>
-            {error && <p role="alert">Не удалось загрузить Vue: {error.message}</p>}
-            <Parcel config={ParcelList.tools} mountParcel={SingleSpa.mountRootParcel} handleError={setError} />
-            <Todos />
-        </>
-    );
-}
-
-function DetailPage() {
-    const { id } = useParams();
-    const navigate = useNavigate();
-    const back = useCallback(() => {
-        navigate('/todos');
-    }, [navigate]);
-    const [error, setError] = useState<Error>();
-    return (
-        <>
-            {error && <p role="alert">Не удалось загрузить Angular: {error.message}</p>}
-            <Parcel
-                config={ParcelList.detail}
-                mountParcel={SingleSpa.mountRootParcel}
-                id={id}
-                back={Navigation.href('/todos')}
-                navigate={back}
-                handleError={setError}
-            />
-        </>
-    );
-}
-
-function NotFound() {
-    return (
-        <section className="card">
-            <h2>Страница не найдена</h2>
-            <Link to="/todos">Вернуться к задачам</Link>
-        </section>
-    );
-}
+const TodosPage = lazy(() => import('./pages/todos/TodosPage').then((m) => ({ default: m.TodosPage })));
+const DetailPage = lazy(() => import('./pages/detail/DetailPage').then((m) => ({ default: m.DetailPage })));
+const AboutPage = lazy(() => import('./pages/about/AboutPage').then((m) => ({ default: m.AboutPage })));
+const NotFoundPage = lazy(() => import('./pages/not-found/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 /** React единолично выбирает страницы; single-spa управляет только вложенными parcels. */
 export function App() {
     return (
         <Routes>
             <Route element={<Shell />}>
-                <Route index element={<ToolsPage />} />
-                <Route path="todos" element={<ToolsPage />} />
+                <Route index element={<TodosPage />} />
+                <Route path="todos" element={<TodosPage />} />
                 <Route path="todos/:id" element={<DetailPage />} />
-                <Route
-                    path="about"
-                    element={
-                        <Suspense fallback={<p role="status">Загружаем страницу…</p>}>
-                            <AboutPage />
-                        </Suspense>
-                    }
-                />
-                <Route path="*" element={<NotFound />} />
+                <Route path="about" element={<AboutPage />} />
+                <Route path="*" element={<NotFoundPage />} />
             </Route>
         </Routes>
     );

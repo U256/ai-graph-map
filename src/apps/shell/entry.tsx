@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react';
+import { Suspense, useSyncExternalStore } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import Diagnostics from '../../shared/diagnostics';
 import Navigation from '../../shared/navigation';
@@ -65,7 +65,9 @@ export function Shell() {
                 <div className="inspector-footer">● React Router → React → single-spa parcel</div>
             </aside>
             <main id="workspace">
-                <Outlet />
+                <Suspense fallback={<p role="status">Загружаем страницу…</p>}>
+                    <Outlet />
+                </Suspense>
             </main>
             <footer className="footer">
                 Создано для любопытства. <span>React + Vue + Angular / только клиент</span>

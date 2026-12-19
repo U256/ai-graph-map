@@ -18,7 +18,8 @@ Production использует `/ai-graph-map/`. Хостинг должен п
 ## Что смотреть в коде
 
 - `src/main.tsx` — запуск React-host и BrowserRouter.
-- `src/App.tsx` — маршруты в JSX: React выбирает страницы и встраивает Vue/Angular parcels.
+- `src/App.tsx` — маршруты в JSX и ленивые импорты страниц.
+- `src/pages/` — компоненты страниц; страницы задач и карточки встраивают Vue и Angular через parcels.
 - `src/shared/parcels.ts` — ленивые загрузчики и диагностика lifecycle parcels.
 - `src/apps/{tools,detail}/entry.ts` — lifecycle Vue и Angular; контейнер приходит от React,
   Angular получает id и callback навигации через props, а не читает URL.
@@ -29,7 +30,7 @@ Production использует `/ai-graph-map/`. Хостинг должен п
 - `src/shared/use-todos.ts`, `src/apps/tools/use-todos.ts`, `src/apps/detail/todo-state.ts` —
   адаптеры подписки для React, Vue и Angular с очисткой при размонтировании.
 - `src/shared/navigation.ts` — ссылки с production base для Angular.
-- `src/apps/about/entry.tsx` — React `use(Promise)` + Suspense, error boundary и повторный запрос.
+- `src/pages/about/AboutPage.tsx` — React `use(Promise)` + Suspense, error boundary и повторный запрос.
 - `public/about.json` — данные «О нас»: никакого API. Задержка загрузки намеренная.
 - `vite.config.ts` — единая сборка с отдельными ленивыми модулями приложений.
 
