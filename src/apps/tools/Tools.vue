@@ -20,10 +20,10 @@ function submit() {
 </script>
 
 <template>
-    <section class="card tools-card">
+    <section class="card tools-card vue">
         <div class="section-heading">
             <div>
-                <span class="framework vue">VUE</span>
+                <span class="framework">VUE</span>
                 <h2>Начнём с нового</h2>
             </div>
             <span class="muted">создание и фильтры</span>

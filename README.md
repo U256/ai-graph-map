@@ -19,6 +19,7 @@ Production использует `/ai-graph-map/`. Хостинг должен п
 
 - `src/main.tsx` — запуск React-host и BrowserRouter.
 - `src/App.tsx` — маршруты в JSX и ленивые импорты страниц.
+- `src/shared/react/ui/shell/index.tsx` — общая React-оболочка маршрутов с навигацией, диагностикой и `Outlet`.
 - `src/pages/` — компоненты страниц; страницы задач и карточки встраивают Vue и Angular через parcels.
 - `src/shared/parcels.ts` — ленивые загрузчики и диагностика lifecycle parcels.
 - `src/apps/{tools,detail}/entry.ts` — lifecycle Vue и Angular; контейнер приходит от React,

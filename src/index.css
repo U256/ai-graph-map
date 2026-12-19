@@ -160,6 +160,18 @@ h1 span {
     box-shadow: 0 3px 12px #22233303;
     margin-bottom: 20px;
 }
+.card:is(.react, .vue, .angular) {
+    position: relative;
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--framework-color) 18%, transparent);
+}
+.card:is(.react, .vue, .angular)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--framework-color);
+    border-radius: inherit;
+    pointer-events: none;
+}
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -184,18 +196,20 @@ h2 {
     display: inline-block;
     padding: 4px 7px;
     border-radius: 4px;
+    color: var(--framework-color);
+    background: var(--framework-background);
 }
 .react {
-    color: #38829d;
-    background: #edf7fc;
+    --framework-color: #2563d9;
+    --framework-background: #edf3ff;
 }
 .vue {
-    color: #438f74;
-    background: #eef8f2;
+    --framework-color: #438f74;
+    --framework-background: #eef8f2;
 }
 .angular {
-    color: #c84d6a;
-    background: #fff0f4;
+    --framework-color: #c84d6a;
+    --framework-background: #fff0f4;
 }
 .muted {
     color: #9598a5;

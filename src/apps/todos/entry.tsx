@@ -7,10 +7,10 @@ export function Todos() {
     const { todos, filter } = useTodos();
     const visible = todos.filter((todo) => filter === 'all' || (filter === 'done' ? todo.done : !todo.done));
     return (
-        <section className="card todo-card">
+        <section className="card todo-card react">
             <div className="section-heading">
                 <div>
-                    <span className="framework react">REACT</span>
+                    <span className="framework">REACT</span>
                     <h2>
                         Ваши задачи <span className="muted">/ {visible.length.toString().padStart(2, '0')}</span>
                     </h2>

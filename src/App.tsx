@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
-import { Shell } from './apps/shell/entry';
+import { Shell } from './shared/react/shell';
 
 const TodosPage = lazy(() => import('./pages/todos/TodosPage').then((m) => ({ default: m.TodosPage })));
 const DetailPage = lazy(() => import('./pages/detail/DetailPage').then((m) => ({ default: m.DetailPage })));

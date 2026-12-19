@@ -1,8 +1,8 @@
 import { Suspense, useSyncExternalStore } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
-import Diagnostics from '../../shared/diagnostics';
-import Navigation from '../../shared/navigation';
-import { useTodos } from '../../shared/use-todos';
+import Diagnostics from '../../diagnostics';
+import Navigation from '../../navigation';
+import { useTodos } from '../../use-todos';
 
 /** Оболочка остаётся смонтированной, React Router меняет только Outlet. */
 export function Shell() {

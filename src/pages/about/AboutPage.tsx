@@ -10,10 +10,10 @@ export function AboutPage() {
         setRequest({ id: request.id + 1, resource: loadAboutData(fail) });
     }
     return (
-        <section className="card about-card">
+        <section className="card about-card react">
             <div className="section-heading">
                 <div>
-                    <span className="framework react">REACT + SUSPENSE</span>
+                    <span className="framework">REACT + SUSPENSE</span>
                     <h2>
                         Разные технологии.
                         <br />
